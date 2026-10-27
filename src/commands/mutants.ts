@@ -44,7 +44,7 @@ export async function mutants(root: string, file: string, options: { run?: boole
         console.log(`  ${where} ${m.description}`)
         continue
       }
-      const run = await withMutatedFile(root, file, applyMutant(src, m), () => runTests(root, runnerOptions(project.config, timeoutMs)))
+      const run = await withMutatedFile(root, file, applyMutant(src, m), () => runTests(root, runnerOptions(project.config, timeoutMs, file)))
       if (run.status === 'passed') {
         survived++
         console.log(`  ${where} ${pc.yellow('survived')}  ${m.description}`)

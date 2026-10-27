@@ -10,6 +10,11 @@ export interface RunnerOptions {
   /** Shell command, used when `kind` is `command`. */
   command?: string
   timeoutMs: number
+  /**
+   * Only run tests that depend on this file (vitest and jest). Much faster
+   * when checking a mutant; ignored by other runners.
+   */
+  related?: string
 }
 
 export interface TestCase {
@@ -47,9 +52,12 @@ function killTree(pid: number): void {
   }
 }
 
+const quote = (arg: string) => (/^[\w./:=@-]+$/.test(arg) ? arg : `"${arg.replace(/"/g, '\\"')}"`)
+
 function run(command: string, args: string[], cwd: string, timeoutMs: number, shell: boolean): Promise<Spawned> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
+    // With a shell, pass one command line: Node deprecates separate args there.
+    const child = spawn(shell ? [command, ...args.map(quote)].join(' ') : command, shell ? [] : args, {
       cwd,
       shell,
       detached: process.platform !== 'win32',
@@ -132,8 +140,8 @@ export async function runTests(root: string, options: RunnerOptions): Promise<Te
     const outFile = join(dir, 'report.json')
     const args =
       options.kind === 'vitest'
-        ? ['--no-install', 'vitest', 'run', '--reporter=json', `--outputFile="${outFile}"`]
-        : ['--no-install', 'jest', '--json', `--outputFile="${outFile}"`]
+        ? ['--no-install', 'vitest', ...(options.related ? ['related', options.related, '--run'] : ['run']), '--reporter=json', `--outputFile=${outFile}`]
+        : ['--no-install', 'jest', ...(options.related ? ['--findRelatedTests', options.related] : []), '--json', `--outputFile=${outFile}`]
     try {
       spawned = await run('npx', args, root, options.timeoutMs, true)
       try {

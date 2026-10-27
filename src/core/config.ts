@@ -60,8 +60,8 @@ export function saveConfig(root: string, config: Config): void {
   writeFileSync(join(root, CONFIG_FILE), `${JSON.stringify(config, null, 2)}\n`)
 }
 
-export function runnerOptions(config: Config, timeoutMs = config.timeoutMs): RunnerOptions {
-  return { kind: config.runner, command: config.command, timeoutMs }
+export function runnerOptions(config: Config, timeoutMs = config.timeoutMs, related?: string): RunnerOptions {
+  return { kind: config.runner, command: config.command, timeoutMs, related }
 }
 
 /** Source files under the configured folders, relative to root with forward slashes. Tests are left out. */

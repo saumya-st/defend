@@ -90,7 +90,7 @@ export async function quiz(root: string, options: QuizOptions): Promise<number> 
     for (const m of mutants.slice(0, TRIES_PER_UNIT)) {
       spin.start(`Trying a change in ${unit.name}()`)
       const run = await withMutatedFile(root, unit.file, applyMutant(src, m), () =>
-        runTests(root, runnerOptions(project.config, mutantTimeout)),
+        runTests(root, runnerOptions(project.config, mutantTimeout, unit.file)),
       )
       spin.stop(`Prepared a question about ${unit.name}()`)
       const q = buildWhichTest(unit, m, run, baseline, rng)
