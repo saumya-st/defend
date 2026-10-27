@@ -33,3 +33,11 @@ A tool that edits source files and leaves a bug behind would be worse than usele
 ## 8. Plain Node, no build step to run locally
 
 Node 24 runs TypeScript directly by stripping types, so `node src/cli.ts` works during development. `tsc` still type-checks everything and builds `dist/` for publishing.
+
+## 9. Run only related tests for each mutant
+
+Each mutant needs a full test run, and running a whole suite for every one is slow: about 5 seconds per mutant on Defend's own suite. Vitest (`related`) and Jest (`--findRelatedTests`) can run only the tests that import the changed file, which halved the time. node:test has no such option, but its runs are already fast.
+
+## 10. Accept equivalent mutants instead of hiding them
+
+Some changes cannot alter behaviour, for example `box ?? 0` becoming `box || 0` when `box` is always a number. These *equivalent mutants* survive every test. Detecting them in general is undecidable, so Defend does not try; in a quiz, "no test fails" is still the correct and useful answer, because it is true.
