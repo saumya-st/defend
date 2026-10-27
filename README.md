@@ -1,3 +1,3 @@
-# Trawl
+# Defend
 
-Search your WhatsApp chat exports by meaning, Hinglish included. Runs entirely in your browser.
+Vibe code freely, but prove you understand it. Defend mutates your code, runs your tests, and quizzes you on what breaks.

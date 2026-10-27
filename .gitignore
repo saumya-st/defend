@@ -23,6 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# Private chat exports used for local testing
-chats/
-*.zip
+
+# Defend state and backups
+.defend/
