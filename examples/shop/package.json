@@ -1,0 +1,9 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "description": "A tiny checkout module used to demo and test Defend.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
