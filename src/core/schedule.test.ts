@@ -82,3 +82,13 @@ describe('computeCoverage', () => {
     expect(computeCoverage([], emptyState()).percent).toBe(0)
   })
 })
+
+describe('recordAnswer at the top box', () => {
+  it('stays in the last box with a 30-day interval', () => {
+    const state = emptyState()
+    const u = unit('f', 5)
+    for (let i = 0; i < 8; i++) recordAnswer(state, u, answer(true), NOW)
+    expect(state.units[u.id].box).toBe(5)
+    expect(days(state.units[u.id].due)).toBe(30)
+  })
+})
