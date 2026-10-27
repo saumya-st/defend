@@ -2,6 +2,7 @@ import pc from 'picocolors'
 import { runnerOptions } from '../core/config.ts'
 import { recover, withMutatedFile } from '../core/guard.ts'
 import { applyMutant, generateMutants } from '../core/mutate.ts'
+import { relevance } from '../core/question.ts'
 import { runTests } from '../core/runner.ts'
 import { loadProject } from './project.ts'
 
@@ -50,7 +51,8 @@ export async function mutants(root: string, file: string, options: { run?: boole
         console.log(`  ${where} ${pc.yellow('survived')}  ${m.description}`)
       } else {
         killed++
-        const by = run.status === 'timeout' ? 'timed out' : run.failed[0] ? `"${run.failed[0].name}"` : 'a crash'
+        const best = [...run.failed].sort((a, b) => relevance(unit, b) - relevance(unit, a))[0]
+        const by = run.status === 'timeout' ? 'timed out' : best ? `"${best.name}"` : 'a crash'
         console.log(`  ${where} ${pc.green('killed  ')}  ${m.description} ${pc.dim(`by ${by}`)}`)
       }
     }
