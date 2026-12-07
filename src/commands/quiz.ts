@@ -62,6 +62,10 @@ export async function quiz(root: string, options: QuizOptions): Promise<number> 
   spin.stop(`${baseline.tests.length || 'All'} tests pass (${(baseline.durationMs / 1000).toFixed(1)}s)`)
 
   const namedTests = baseline.tests.length > 0
+  if (!namedTests && options.kind === 'which-test') {
+    p.outro('Your test runner does not report test names, so Defend cannot ask which test fails. Try --kind spot-bug.')
+    return 1
+  }
   if (!namedTests && options.kind !== 'spot-bug') {
     p.log.warn('Your test runner does not report test names, so questions will be about spotting bugs.')
   }

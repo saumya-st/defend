@@ -27,6 +27,24 @@ describe('defend cli', () => {
     expect(existsSync(join(root, '.defend', 'inflight.json'))).toBe(false)
   })
 
+  it('reads file arguments from the -C folder, like git -C', () => {
+    const root = copyShop()
+    const out = defend(join(root, '..'), '-C', root, 'mutants', 'src/users.js')
+    expect(out).toContain('7 mutants. Add --run')
+    expect(() => defend(root, 'mutants', '../outside.js')).toThrow(/is not a file inside/)
+  })
+
+  it('init writes a config, ignores .defend/ and checks the tests pass', () => {
+    const root = copyShop()
+    const out = defend(root, 'init')
+    expect(JSON.parse(readFileSync(join(root, 'defend.config.json'), 'utf8'))).toMatchObject({ runner: 'node', sources: ['src'] })
+    expect(readFileSync(join(root, '.gitignore'), 'utf8')).toBe('.defend/\n')
+    expect(out).toContain('Found 7 functions in 2 files under src.')
+    expect(out).toMatch(/11 tests pass/)
+    defend(root, 'init')
+    expect(readFileSync(join(root, '.gitignore'), 'utf8')).toBe('.defend/\n')
+  })
+
   it('explains unknown commands', () => {
     expect(() => defend(copyShop(), 'fly')).toThrow(/Unknown command "fly"/)
   })

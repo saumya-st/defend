@@ -26,3 +26,6 @@ dist-ssr
 
 # Defend state and backups
 .defend/
+
+# npm pack output
+*.tgz

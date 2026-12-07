@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { join, relative, resolve, sep } from 'node:path'
+import { isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { listSourceFiles, loadConfig, type Config } from '../core/config.ts'
 import { findUnits, type Unit } from '../core/units.ts'
 
@@ -31,7 +31,12 @@ export function loadProject(root: string, only?: string[]): Project {
   return { root, config, sources, units, skipped }
 }
 
-/** Turn a path typed by the user into the root-relative, forward-slash form units use. */
+/**
+ * Turn a path typed by the user into the root-relative, forward-slash form
+ * units use. Like `git -C`, relative paths are read from the project root.
+ */
 export function toProjectPath(root: string, file: string): string {
-  return relative(root, resolve(file)).split(sep).join('/')
+  const path = relative(root, resolve(root, file))
+  if (path === '' || path.startsWith('..') || isAbsolute(path)) throw new Error(`${file} is not a file inside ${root}`)
+  return path.split(sep).join('/')
 }

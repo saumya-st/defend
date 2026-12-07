@@ -4,27 +4,9 @@
 
 Defend makes a small change to your code, runs your tests, and asks you what breaks. The test run is the answer key, so your grade is a fact, not a chatbot's opinion. Over time it builds an **understanding coverage** score for your codebase: the share of your code you have actually proven you understand.
 
-```
-◇  Question 1 of 3  src/cart.js · changed recently
-│
-│  13   export function applyCoupon(amount, coupon, today = new Date()) {
-│  14     if (!coupon) return amount
-│  15     if (coupon.expires < today) return amount
-│  16 -   const off = Math.min((amount * coupon.percent) / 100, coupon.maxOff ?? Infinity)
-│     +   const off = Math.min((amount * coupon.percent) / 100, coupon.maxOff || Infinity)
-│  17     return Math.round(amount - off)
-│  18   }
-│
-◆  In applyCoupon(), line 16: `??` changed to `||`. What happens when you run your tests?
-│  ○ coupon takes a percentage off
-│  ○ total adds shipping after the discount
-│  ○ coupon discount is capped at maxOff
-│  ● No test fails: this bug would slip through
-└
-◆  Right. No test caught this change.
-   Every test still passes, so nothing in your tests checks this line.
-   Add a test where the value is 0, "" or false: `??` keeps those, `||` replaces them.
-```
+![A recorded defend session: three quiz questions on the example shop project, then defend status](docs/demo.svg)
+
+*A real session on [`examples/shop`](examples/shop), recorded in a terminal ([raw recording](docs/demo.cast)). `--seed` only makes the question choice repeatable.*
 
 ## Why
 
@@ -61,7 +43,13 @@ When no test catches a change, Defend says what kind of test would.
 
 ## Install
 
-Defend needs Node.js 22.18 or newer.
+Defend needs Node.js 22.18+ or 24.11+.
+
+```bash
+npm install -g @saumya-st/defend
+```
+
+Or from source:
 
 ```bash
 git clone https://github.com/saumya-st/defend.git
@@ -143,6 +131,7 @@ Read [docs/architecture.md](docs/architecture.md) for how the pieces fit, and [d
 npm test            # unit and integration tests
 npm run typecheck
 npm run lint
+npm run build       # compile to dist/
 node src/cli.ts     # run from source; Node strips the TypeScript types
 ```
 

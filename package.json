@@ -1,8 +1,26 @@
 {
-  "name": "defend",
+  "name": "@saumya-st/defend",
   "version": "0.1.0",
   "description": "Prove you understand your code: Defend mutates it, runs your tests, and quizzes you on what breaks.",
+  "keywords": [
+    "mutation-testing",
+    "testing",
+    "cli",
+    "spaced-repetition",
+    "code-review",
+    "learning",
+    "quiz"
+  ],
+  "homepage": "https://github.com/saumya-st/defend#readme",
+  "bugs": {
+    "url": "https://github.com/saumya-st/defend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saumya-st/defend.git"
+  },
   "license": "MIT",
+  "author": "Saumya Tiwari",
   "type": "module",
   "bin": {
     "defend": "dist/cli.js"
@@ -11,14 +29,18 @@
     "dist"
   ],
   "engines": {
-    "node": ">=22.18"
+    "node": "^22.18.0 || >=24.11.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "node src/cli.ts",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "lint": "oxlint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@babel/parser": "^8.0.8",
