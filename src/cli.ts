@@ -26,7 +26,7 @@ ${pc.bold('Options')}
   -n, --count <n>     questions per quiz (default 3)
   --kind <kind>       only ask "which-test" or "spot-bug" questions
   --seed <n>          make question choice repeatable
-  -C, --cwd <dir>     run in another folder
+  -C, --cwd <dir>     run in another folder; file paths are relative to it
   -h, --help          show this help
   -v, --version       show the version
 
