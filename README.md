@@ -43,7 +43,7 @@ When no test catches a change, Defend says what kind of test would.
 
 ## Install
 
-Defend needs Node.js 22.18 or newer.
+Defend needs Node.js 22.18+ or 24.11+.
 
 ```bash
 npm install -g @saumya-st/defend
