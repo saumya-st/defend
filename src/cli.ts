@@ -29,6 +29,9 @@ ${pc.bold('Options')}
   -C, --cwd <dir>     run in another folder
   -h, --help          show this help
   -v, --version       show the version
+
+Start with ${pc.cyan('defend init')} in the project you want to be quizzed on.
+More: https://github.com/saumya-st/defend
 `
 
 function version(): string {
@@ -72,11 +75,13 @@ async function main(argv: string[]): Promise<number> {
       const count = values.count ? Number(values.count) : 3
       if (!Number.isInteger(count) || count < 1) throw new Error('--count must be a whole number of at least 1')
       if (values.kind && values.kind !== 'which-test' && values.kind !== 'spot-bug') throw new Error('--kind must be "which-test" or "spot-bug"')
+      const seed = values.seed === undefined ? undefined : Number(values.seed)
+      if (seed !== undefined && !Number.isInteger(seed)) throw new Error('--seed must be a whole number')
       return quiz(root, {
         count,
         files: files.length > 0 ? files : undefined,
         kind: values.kind as QuestionKind | undefined,
-        seed: values.seed ? Number(values.seed) : undefined,
+        seed,
       })
     }
     case 'status':
